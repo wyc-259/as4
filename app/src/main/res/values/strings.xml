@@ -1,0 +1,57 @@
+<resources>
+    <string name="app_name">Android Intent 实验</string>
+    <string name="main_subtitle">显式 Intent 页面导航与隐式 Intent 跨应用交互</string>
+
+    <!-- 主页入口卡片 -->
+    <string name="exp1_badge">实验一</string>
+    <string name="exp1_title">Photo Picker 图片选择与预览</string>
+    <string name="exp1_desc">通过 Activity Result API 调用系统照片选择器，无需存储权限即可安全预览所选图片并支持重新选择。</string>
+    <string name="exp1_action">进入图片选择</string>
+
+    <string name="exp2_badge">实验二</string>
+    <string name="exp2_title">Intent 工具箱</string>
+    <string name="exp2_desc">使用隐式 Intent 调用浏览器、拨号、短信、地图、邮件、分享与系统设置，并处理目标应用缺失异常。</string>
+    <string name="exp2_action">进入 Intent 工具箱</string>
+
+    <!-- 通用 -->
+    <string name="cd_navigate_back">返回</string>
+
+    <!-- 实验一：Photo Picker -->
+    <string name="title_photo_picker">图片选择</string>
+    <string name="photo_placeholder">暂无图片</string>
+    <string name="photo_loading">正在加载图片…</string>
+    <string name="btn_pick_image">选择图片</string>
+    <string name="btn_repick_image">重新选择</string>
+    <string name="cd_selected_image">已选中的预览图片</string>
+    <string name="toast_pick_cancelled">未选择图片</string>
+    <string name="toast_picker_unavailable">未找到可用的系统图片选择器</string>
+    <string name="toast_image_load_failed">无法读取所选图片，请重新选择</string>
+    <string name="photo_uri_label">URI：%1$s</string>
+
+    <!-- 实验二：Intent 工具箱 -->
+    <string name="title_intent_toolbox">Intent 工具箱</string>
+    <string name="btn_open_web">打开网页</string>
+    <string name="btn_open_dialer">打开拨号界面</string>
+    <string name="btn_compose_sms">编辑短信</string>
+    <string name="btn_open_map">打开地图</string>
+    <string name="btn_compose_email">编辑邮件</string>
+    <string name="btn_share_text">分享文本</string>
+    <string name="btn_open_settings">打开系统设置</string>
+
+    <!-- 实验二默认参数 -->
+    <string name="default_web_url">https://www.fjnu.edu.cn</string>
+    <string name="default_phone_number">10086</string>
+    <string name="default_sms_recipient">10086</string>
+    <string name="default_sms_body">你好，这是来自 Android Intent 工具箱的测试短信。</string>
+    <string name="default_map_address">福建师范大学旗山校区</string>
+    <string name="default_email_recipient">example@fjnu.edu.cn</string>
+    <string name="default_email_subject">Android Intent 实验测试邮件</string>
+    <string name="default_email_body">你好，这是通过隐式 Intent（ACTION_SENDTO + mailto）预填的测试邮件正文。</string>
+    <string name="default_share_subject">Android Intent 实验分享</string>
+    <string name="default_share_text">我正在学习 Android 隐式 Intent，可以通过系统分享面板把文本发送到其他应用！</string>
+    <string name="share_chooser_title">分享文本到</string>
+
+    <!-- 异常提示 -->
+    <string name="error_no_app_found">未找到可处理「%1$s」的系统应用</string>
+    <string name="error_no_permission">没有权限启动「%1$s」对应的应用</string>
+</resources>

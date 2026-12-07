@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.As4" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/surface_bg</item>
+        <item name="android:colorPrimary">@color/teal_primary</item>
+        <item name="android:colorPrimaryDark">@color/teal_primary_dark</item>
+        <item name="android:colorAccent">@color/teal_primary</item>
+    </style>
+</resources>

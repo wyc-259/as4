@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+        Android 11+ (API 30+) 软件包可见性声明：
+        仅声明本应用需要通过 resolveActivity() 检测的隐式 Intent，
+        遵循最小权限原则，不申请存储、拨号或发短信等敏感权限。
+    -->
+    <queries>
+        <!-- 打开网页（HTTPS / HTTP） -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="http" />
+        </intent>
+        <!-- 打开拨号界面 -->
+        <intent>
+            <action android:name="android.intent.action.DIAL" />
+            <data android:scheme="tel" />
+        </intent>
+        <!-- 编辑短信 -->
+        <intent>
+            <action android:name="android.intent.action.SENDTO" />
+            <data android:scheme="smsto" />
+        </intent>
+        <!-- 打开地图搜索位置 -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="geo" />
+        </intent>
+        <!-- 编辑邮件 -->
+        <intent>
+            <action android:name="android.intent.action.SENDTO" />
+            <data android:scheme="mailto" />
+        </intent>
+        <!-- 分享纯文本 -->
+        <intent>
+            <action android:name="android.intent.action.SEND" />
+            <data android:mimeType="text/plain" />
+        </intent>
+        <!-- 打开系统设置 -->
+        <intent>
+            <action android:name="android.settings.SETTINGS" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.As4">
+
+        <!-- 主入口页面：使用显式 Intent 跳转到两个实验页面 -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.As4">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 实验一：Photo Picker 图片选择与预览 -->
+        <activity
+            android:name=".PhotoPickerActivity"
+            android:exported="false"
+            android:label="@string/title_photo_picker"
+            android:theme="@style/Theme.As4" />
+
+        <!-- 实验二：使用隐式 Intent 调用系统应用（Intent 工具箱） -->
+        <activity
+            android:name=".IntentToolboxActivity"
+            android:exported="false"
+            android:label="@string/title_intent_toolbox"
+            android:theme="@style/Theme.As4" />
+
+        <!--
+            官方 Photo Picker 向后兼容模块声明：
+            在 Android 12 及以下且具备 Google Play 服务的设备上自动安装后向移植的照片选择器；
+            无 Play 服务的旧设备由 PickVisualMedia 契约自动降级为 ACTION_OPEN_DOCUMENT。
+        -->
+        <!--suppress AndroidDomInspection -->
+        <service
+            android:name="com.google.android.gms.metadata.ModuleDependencies"
+            android:enabled="false"
+            android:exported="false"
+            tools:ignore="MissingClass">
+            <intent-filter>
+                <action android:name="com.google.android.gms.metadata.MODULE_DEPENDENCIES" />
+            </intent-filter>
+            <meta-data
+                android:name="photopicker_activity:0:required"
+                android:value="" />
+        </service>
+    </application>
+
+</manifest>
